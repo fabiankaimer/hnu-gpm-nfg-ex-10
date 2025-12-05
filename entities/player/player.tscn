@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://chqiud023xaq3"]
+
+[ext_resource type="Script" uid="uid://bevjx70kl36gb" path="res://entities/player/player.gd" id="1_abrql"]
+[ext_resource type="Texture2D" uid="uid://b4353l5465bs8" path="res://entities/player/player-medium.png" id="1_symyc"]
+[ext_resource type="PackedScene" uid="uid://chmqlx20sa53w" path="res://component/player_input_synchronizer_component.tscn" id="3_sglur"]
+[ext_resource type="Texture2D" uid="uid://io5g4n575q8k" path="res://entities/player/rifle.png" id="4_bls4j"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_sglur"]
+properties/0/path = NodePath(".:global_position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_abrql"]
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 0
+script = ExtResource("1_abrql")
+
+[node name="PlayerInputSynchronizerComponent" parent="." node_paths=PackedStringArray("aim_root") instance=ExtResource("3_sglur")]
+aim_root = NodePath("../WeaponRoot")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_sglur")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_symyc")
+centered = false
+offset = Vector2(-9, -26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_abrql")
+
+[node name="WeaponRoot" type="Node2D" parent="."]
+position = Vector2(0, -9)
+
+[node name="Sprite2D" type="Sprite2D" parent="WeaponRoot"]
+position = Vector2(6, 0)
+texture = ExtResource("4_bls4j")
+centered = false
+offset = Vector2(-15, -6)
+
+[node name="FireRateTimer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
